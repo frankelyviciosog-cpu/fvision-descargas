@@ -36,7 +36,11 @@ jobs:
           sha256sum -c SHA256
           files=$(ls FvisionSetup-"$version".exe Fvision-"$version"-mac-*.dmg 2>/dev/null)
           tag="v$version"
-          notas="Fvision $version. Windows 10 y 11: descarga FvisionSetup-$version.exe y ábrelo; si Windows dice \"Windows protegió tu PC\", toca Más información y después Ejecutar de todas formas. Mac (macOS 11 o más nuevo): Fvision-$version-mac-apple.dmg para Mac con chip de Apple (M1, M2, M3, M4) o Fvision-$version-mac-intel.dmg para Mac con Intel; ábrelo y arrastra Fvision a Aplicaciones. La primera vez, abre Fvision con clic derecho → Abrir (o en Configuración del Sistema → Privacidad y seguridad → Abrir igualmente): no tiene firma de Apple."
+          # NOVEDADES (opcional): una línea por cambio. Fvision las muestra en "Qué trae" al avisar la versión nueva.
+          novedades=""
+          if [ -s NOVEDADES ]; then novedades=$(printf 'Qué trae:\n%s\n\n---\n\n' "$(sed 's/^/- /' NOVEDADES)"); fi
+          if [ -n "$novedades" ]; then novedades="$novedades"$'\n\n'; fi
+          notas="${novedades}Fvision $version. Windows 10 y 11: descarga FvisionSetup-$version.exe y ábrelo; si Windows dice \"Windows protegió tu PC\", toca Más información y después Ejecutar de todas formas. Mac (macOS 11 o más nuevo): Fvision-$version-mac-apple.dmg para Mac con chip de Apple (M1, M2, M3, M4) o Fvision-$version-mac-intel.dmg para Mac con Intel; ábrelo y arrastra Fvision a Aplicaciones. La primera vez, abre Fvision con clic derecho → Abrir (o en Configuración del Sistema → Privacidad y seguridad → Abrir igualmente): no tiene firma de Apple."
           if gh release view "$tag" > /dev/null 2>&1; then
             gh release upload "$tag" $files --clobber
             gh release edit "$tag" --notes "$notas"

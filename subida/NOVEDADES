@@ -1,0 +1,4 @@
+En cancha: un gráfico propio puede mostrar los cinco de cada equipo que están jugando, con sus puntos y faltas (con FHM Stats se sabe solo, por el +/- de cada canasta)
+La previa se llena sola con el día, la hora y la cancha del partido que trae la página del torneo
+El que más anota hoy de cada equipo para el medio tiempo (AnotadorLocal, AnotadorVisita)
+Un gráfico propio ya no dice FINAL a medio partido: dice cómo va (2C 5:31, FIN DEL 2C o FINAL)
